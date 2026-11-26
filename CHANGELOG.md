@@ -2,6 +2,27 @@
 
 All notable changes to these Claude Code skills will be documented in this file.
 
+## [Unreleased]
+
+### plain-talk
+
+- 🔴 **FIXED: category weights summed to 95%, not 100%.** The best possible overall score
+  was 3.8, so a flawless codebase could not earn an A and every grade read about 5% low.
+  Code Health goes from 10% to 15% (table and Overall formula). The weights test only
+  read tech-talk, which is why this got through.
+- **FIXED: the Issue Rating Table template showed the three columns the skill says it
+  omits** (Risk: Fix, Risk: No Fix, Blast Radius), directly above the note explaining
+  the omission. The template and the reader intro now show only #, Finding, Urgency, ROI
+  and Fix Effort.
+
+### Tests
+
+- Weights and formula checks now run over both skills, and the formula's coefficients
+  must match the weights table.
+- New check: plain-talk's table template and reader intro contain none of the omitted
+  columns.
+- Negative control: all five new assertions failed against the pre-fix files.
+
 ## [2.3.0] - 2026-08-11
 
 Repo unarchived and **renamed `xcode-workflow-skills` → `sitrep`**. The two report-card

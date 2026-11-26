@@ -142,11 +142,30 @@ if CAP_PAT:
     check("also flags the weak closure (over-match is intended)",
           "GoodViewModel.swift" in hits, True)
 
-# --- 5. category weights sum to 100% -----------------------------------------
+# --- 5. category weights sum to 100%, in EVERY skill -------------------------
+# Until 2026-11-26 this read tech-talk only, and plain-talk's weights summed to 95%:
+# a flawless codebase topped out at 3.8 and could not earn an A.
 print("\ngrading integrity:")
-tech = (SKILLS / "tech-talk" / "SKILL.md").read_text()
-weights = [int(m) for m in re.findall(r"\|\s*(\d{1,2})%\s*\|", tech)]
-check("category weights sum to 100", sum(weights), 100)
+for skill in ("tech-talk", "plain-talk"):
+    text = (SKILLS / skill / "SKILL.md").read_text()
+    weights = [int(m) for m in re.findall(r"\|\s*(\d{1,2})%\s*\|", text)]
+    check(f"{skill}: category weights sum to 100", sum(weights), 100)
+    # The Overall formula must use the same weights as the table.
+    formula = re.search(r"Overall = (.*?)```", text, re.S)
+    coeffs = [round(float(c) * 100) for c in re.findall(r"×\s*(0\.\d+)", formula.group(1))] if formula else []
+    check(f"{skill}: Overall formula weights match the table", sorted(coeffs), sorted(weights))
+
+# --- 5b. plain-talk shows only the columns it says it shows ------------------
+# Its template once rendered all 8 columns right above a note saying three were
+# deliberately omitted, so the model received both instructions.
+print("\nplain-talk column set:")
+plain = (SKILLS / "plain-talk" / "SKILL.md").read_text()
+section = plain.split("### 8. Issue Rating Table", 1)[1].split("### 9.", 1)[0]
+header = next((l for l in section.splitlines() if l.startswith("| # |")), "")
+intro = next((l for l in section.splitlines() if "Reading this table" in l), "")
+for col in ("Risk: Fix", "Risk: No Fix", "Blast Radius"):
+    check(f"template header omits '{col}'", col in header, False)
+    check(f"reader intro omits '{col}'", col in intro, False)
 
 # --- 6. shared references resolve --------------------------------------------
 print("\nshared references:")

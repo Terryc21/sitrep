@@ -260,16 +260,16 @@ Use +/- modifiers. Convert to points: A=4, B=3, C=2, D=1, F=0 (±0.3 for +/-).
 | Accessibility | 10% | Can everyone use it? | Wider audience, legal compliance |
 | Security | 15% | Is user data protected? | Trust, privacy laws |
 | Performance | 15% | Is the app fast and battery-friendly? | User satisfaction |
-| Code Health | 10% | Is the code easy to maintain? | Future features ship faster |
+| Code Health | 15% | Is the code easy to maintain? | Future features ship faster |
 | Testing | 15% | Is the app well-tested? | Fewer bugs reach users |
 
-> **Note to reader:** "Weight" means how much this category affects the overall grade. Security (15%) matters more than Code Health (10%).
+> **Note to reader:** "Weight" means how much this category affects the overall grade. Security (15%) matters more than Accessibility (10%).
 
 ### Overall Grade Calculation
 
 ```
 Overall = (Experience × 0.15) + (Reliability × 0.15) + (Accessibility × 0.10)
-        + (Security × 0.15) + (Performance × 0.15) + (Health × 0.10) + (Testing × 0.15)
+        + (Security × 0.15) + (Performance × 0.15) + (Health × 0.15) + (Testing × 0.15)
 ```
 
 ### Timeline Adjustment
@@ -352,14 +352,15 @@ Do NOT use `[HIGH]`/`[MED]`/`[LOW]` tags in the per-category sections. Keep them
 
 Include a plain-language introduction before the table:
 
-> **Reading this table:** Each row is something that needs attention. "Urgency" shows how soon to fix it. "Risk: No Fix" shows what happens if we don't. "ROI" shows whether the fix is worth the effort (🟠 = excellent value). "Fix Effort" shows roughly how big the job is.
+> **Reading this table:** Each row is something that needs attention. "Urgency" shows how soon to fix it. "ROI" shows whether the fix is worth the effort (🟠 = excellent value). "Fix Effort" shows roughly how big the job is.
 
-Then render the full Issue Rating Table sorted by urgency descending, then ROI:
+Then render the Issue Rating Table, sorted by urgency descending, then ROI, with exactly
+these five columns:
 
 ```
-| # | Finding | Urgency | Risk: Fix | Risk: No Fix | ROI | Blast Radius | Fix Effort |
-|---|---------|---------|-----------|-------------|-----|-------------|------------|
-| 1 | ... | 🔴 Critical | ... | ... | ... | ... | ... |
+| # | Finding | Urgency | ROI | Fix Effort |
+|---|---------|---------|-----|------------|
+| 1 | ... | 🔴 Critical | ... | ... |
 ```
 
 📖 **Column definitions, indicator scales, and the one-table hard rule:

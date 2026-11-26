@@ -44,7 +44,9 @@ Nothing caught it because nothing ever executed the patterns. Now something does
 | ViewModel pattern does NOT match the helpers-only file | The filename-is-not-a-type trap |
 | Attribute-stack read distinguishes annotated from not | The one-line-window false-positive trap |
 | Capture-list pattern over-matches by design | Confirms classification belongs in the Read step |
-| Category weights sum to 100% | A grading formula that silently stops totalling |
+| Category weights sum to 100%, in both skills | A grading formula that silently stops totalling (plain-talk summed to 95% until 2026-11-26) |
+| Overall formula coefficients match the weights table | A formula edited without the table, or the reverse |
+| plain-talk's table template and intro omit Risk: Fix, Risk: No Fix, Blast Radius | The template contradicting the skill's own reduced-column rule |
 | Every `../shared/` reference resolves | Dangling shared-file references |
 
 ## Fixtures
