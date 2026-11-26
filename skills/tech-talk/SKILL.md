@@ -1,6 +1,6 @@
 ---
 name: tech-talk
-description: 'Technical codebase analysis with A-F grades across 9 categories. Self-contained iOS/Swift audit with automated grep scanning, verification, and Issue Rating Tables. Triggers: "tech talk", "tech report card", "grade my codebase", "technical audit", "sitrep".'
+description: 'RETIRED, not maintained (prefer radar-suite capstone-radar for grading). Technical codebase analysis with A-F grades across 9 categories. Self-contained iOS/Swift audit with automated grep scanning, verification, and Issue Rating Tables. Triggers: "tech talk", "tech report card", "grade my codebase", "technical audit", "sitrep".'
 version: 3.1.0
 author: Terry Nyberg
 license: Apache-2.0

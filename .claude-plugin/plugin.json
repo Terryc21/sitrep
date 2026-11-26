@@ -1,7 +1,7 @@
 {
   "name": "sitrep",
-  "version": "2.3.0",
-  "description": "A situation report for your iOS/Swift codebase: A-F grades for engineers and for stakeholders, every finding verified in source, coverage declared",
+  "version": "2.4.0",
+  "description": "RETIRED, not maintained; use radar-suite. A situation report for your iOS/Swift codebase: A-F grades for engineers and for stakeholders, every finding verified in source, coverage declared",
   "author": {
     "name": "Terry Nyberg"
   },

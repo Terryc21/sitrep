@@ -1,52 +1,64 @@
-# Sitrep
+# Sitrep (retired)
 
-A situation report for your codebase: graded, sourced, and honest about what wasn't
-checked.
+> ⚠️ **Retired in November 2026 and no longer maintained.** The skills still install and
+> run, but they will not receive fixes.
+>
+> For A-F grading and a ship/no-ship call on an iOS/Swift codebase, use
+> [radar-suite](https://github.com/Terryc21/radar-suite) and its `capstone-radar` skill.
+> It grades more of the codebase, and it adjusts its explanations to the reader, from
+> plain language with defined terms for beginners to file:line references for experts.
+> That reader setting replaces the two-skill split this repo used.
 
-Sitrep examines an iOS/Swift codebase across nine categories, verifies every finding by
-reading the flagged code (never by trusting a grep count), and reports the result twice:
-once for engineers, once for the people who fund them.
+## What Sitrep was
 
-## Active skills
+Sitrep examined an iOS/Swift codebase across nine categories, verified every finding by
+reading the flagged code (never by trusting a grep count), and wrote the result for two
+kinds of reader:
 
-| Skill | Audience | What you get |
-|-------|----------|--------------|
-| `tech-talk` | Developers | A-F grades across 9 categories (Architecture, Security, Performance, Concurrency, Accessibility, Testing, and more), a consolidated Issue Rating Table, and next steps grouped by timeline |
-| `plain-talk` | Stakeholders | The same examination explained in plain language, with only confirmed issues reported. A false positive is worse than a missed one when the reader can't evaluate accuracy |
+| Skill | Reader | What it produced |
+|-------|--------|------------------|
+| `tech-talk` | Fluent in coding terms | A-F grades across 9 categories, a consolidated Issue Rating Table, and next steps grouped by timeline |
+| `plain-talk` | Not fluent in coding jargon | A-F grades explained in plain language, with only confirmed issues reported, because a reader who cannot judge a finding's accuracy cannot tell a false one from a true one |
 
-Shared discipline lives in `skills/shared/` and is imported by both:
+Shared rules lived in `skills/shared/`: `scan-discipline.md` (grep produces candidates,
+not findings; no look-around regex), `session-setup.md` (opening interview, trend check,
+follow-up menu) and `rating-system.md` (the rating table).
 
-- `scan-discipline.md`: grep patterns produce candidates, not findings. Every hit is read
-  and classified before it can appear in a report. No look-around regex, ever (see below).
-- `session-setup.md`: the opening interview, trend check, and follow-up menu.
-- `rating-system.md`: column definitions and indicator scales, one table, one row per
-  finding.
+## Why it was retired
 
-## Why the scans are tested
+The newer grading skills in radar-suite cover the same ground in more depth and already
+let the reader choose how technical the explanation should be. A third grader would
+compete with them for the same requests ("grade my codebase") and give a second, different
+grade for the same code.
+
+## The part worth keeping: test the scan patterns
 
 In August 2026 the Concurrency scan was found to have never run. Its regex used negative
-lookahead, which the default engine does not support. The pattern matched nothing, exited
-0, and the empty result satisfied the grading rule "0-1 confirmed findings = A". Ten
-percent of the weighted grade was being awarded on evidence that was never collected.
+lookahead, which the default Grep engine does not support. The pattern matched nothing,
+exited 0, and the empty result satisfied the grading rule "0-1 confirmed findings = A".
+Ten percent of the weighted grade was being awarded on evidence that was never collected.
 
-`tests/run.sh` now extracts every grep pattern from both skills and executes it against a
-fixture project with known-positive and known-negative cases. A pattern that silently
-stops matching fails the suite. Run it before trusting a report:
+The failure was silent and pointed toward a flattering grade, which is the worst direction
+for a grading tool. Two habits came out of it, and both apply to any skill that tells an
+agent to run grep:
+
+- **Never use look-around in a Grep pattern.** Match broadly, then read each hit and
+  classify it. See `skills/shared/scan-discipline.md`.
+- **Execute the patterns in a test.** `tests/run.sh` extracts every `Grep pattern="..."`
+  from the skills and runs it against fixtures with known-positive and known-negative
+  cases, so a pattern that silently stops matching fails the suite.
 
 ```bash
 bash tests/run.sh
 ```
 
+The tests still pass on the final version.
+
 ## Why "Sitrep"
 
 A military situation report states current conditions, capabilities, and threats before a
-decision, and a real sitrep includes what is not known. That is the posture these skills
-aim for: the grade is only as good as the declared coverage behind it.
-
-## Dormant skills
-
-`generate-tests`, `release-prep`, and `safe-refactor` remain in the repo but are not
-maintained. Use them as-is or see the alternatives below.
+decision, and a real sitrep includes what is not known. That was the posture these skills
+aimed for: a grade is only as good as the declared coverage behind it.
 
 ## History
 
@@ -60,15 +72,17 @@ families outgrew it and moved to dedicated repos:
   [radar-suite](https://github.com/Terryc21/radar-suite), six coordinated audit skills
   with cross-skill handoffs.
 
-The report cards stayed, were rebuilt with tested scans and shared discipline, and the
-repo was renamed Sitrep in August 2026. Other skills from the original bundle
-(`review-changes`, `debug`, `explain`, `run-tests`, `ui-scan`, `security-audit`,
-`performance-check`, `codebase-audit`, `plan`, and others) are discontinued.
+The report cards stayed, were rebuilt with tested scans and shared rules, and the repo
+was renamed Sitrep in August 2026. It was retired in November 2026. `generate-tests`,
+`release-prep` and `safe-refactor` were already unmaintained by then; the other skills
+from the original bundle (`review-changes`, `debug`, `explain`, `run-tests`, `ui-scan`,
+`security-audit`, `performance-check`, `codebase-audit`, `plan`, and others) were
+discontinued earlier.
 
 ## Recommended alternatives
 
-For ground the discontinued skills used to cover:
-
+- **[radar-suite](https://github.com/Terryc21/radar-suite)**: codebase grading, ship
+  decisions, and the data, UI-path, round-trip and time-bomb audits.
 - **[Axiom](https://charleswiltgen.github.io/Axiom/)** by
   [Charles Wiltgen](https://github.com/CharlesWiltgen). Comprehensive iOS development
   skills for Claude Code: concurrency, memory debugging, SwiftUI performance,

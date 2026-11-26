@@ -2,7 +2,20 @@
 
 All notable changes to these Claude Code skills will be documented in this file.
 
-## [Unreleased]
+## [2.4.0] - 2026-11-26 (final release)
+
+**Sitrep is retired.** The newer graders in
+[radar-suite](https://github.com/Terryc21/radar-suite) cover the same ground in more
+depth, and they already let the reader choose how technical the explanation is, which
+replaces the tech-talk / plain-talk split. A third grader would compete with them for the
+same requests and give a different grade for the same code.
+
+- README rewritten as an archive notice. It keeps the look-around story and the
+  test-the-patterns lesson, which is the part of this repo worth reusing.
+- Every skill description now starts with "RETIRED, not maintained", so a model
+  choosing between installed skills can see that it should prefer the maintained ones.
+- Manifests go to 2.4.0 so marketplace installs pick up the notice; plain-talk goes to
+  3.1.1 for the fixes below.
 
 ### plain-talk
 

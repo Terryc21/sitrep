@@ -1,6 +1,6 @@
 ---
 name: generate-tests
-description: 'Generate unit and UI tests for specified code with edge cases and mocks. Triggers: "generate tests", "write tests", "add tests", "test coverage".'
+description: 'RETIRED, not maintained. Generate unit and UI tests for specified code with edge cases and mocks. Triggers: "generate tests", "write tests", "add tests", "test coverage".'
 version: 2.1.0
 author: Terry Nyberg
 license: Apache-2.0

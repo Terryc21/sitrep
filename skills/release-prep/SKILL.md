@@ -1,6 +1,6 @@
 ---
 name: release-prep
-description: 'Pre-release checklist: version bump, changelog, privacy manifest, store metadata, archive readiness. Triggers: "release prep", "prepare release", "ready to ship", "pre-release checklist".'
+description: 'RETIRED, not maintained. Pre-release checklist: version bump, changelog, privacy manifest, store metadata, archive readiness. Triggers: "release prep", "prepare release", "ready to ship", "pre-release checklist".'
 version: 2.1.0
 author: Terry Nyberg
 license: Apache-2.0

@@ -1,6 +1,6 @@
 ---
 name: safe-refactor
-description: 'Plan refactoring with blast radius analysis, dependency mapping, and rollback strategy. Triggers: "refactor", "safe refactor", "restructure", "rename type", "extract protocol".'
+description: 'RETIRED, not maintained. Plan refactoring with blast radius analysis, dependency mapping, and rollback strategy. Triggers: "refactor", "safe refactor", "restructure", "rename type", "extract protocol".'
 version: 2.5.0
 author: Terry Nyberg
 license: Apache-2.0
